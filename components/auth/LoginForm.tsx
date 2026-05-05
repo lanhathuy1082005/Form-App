@@ -1,6 +1,6 @@
 "use client"
 
-import { SubmitEvent, ChangeEvent, useState } from "react";
+import { FormEvent, ChangeEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 
@@ -25,7 +25,7 @@ export default function LoginForm() {
     setFormData((current) => ({ ...current, [name]: value }));
   };
 
-  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMessage(null);
     setIsSubmitting(true);
